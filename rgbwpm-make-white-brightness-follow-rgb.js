@@ -7,9 +7,9 @@ Shelly.addStatusHandler(
           
             const rgbwStatus = Shelly.getComponentStatus('rgbw:0');
             // print("rgbw status: " + JSON.stringify(rgbwStatus));
-            // 'dim' = toggled on, 'button' = dimmed up/down from button 
-            if (rgbwStatus && (rgbwStatus.source === 'dim' || rgbwStatus.source === 'button') && rgbwStatus.output === true) {
-                const wantedWhite = Math.round(rgbwStatus.brightness / 100 * 255);
+            // 'dim' = toggled on, 'button' = dimmed up/down from button, WS_in = from Home Assistant integration
+            if (rgbwStatus && (rgbwStatus.source === 'dim' || rgbwStatus.source === 'button' || rgbwStatus.source === 'WS_in') && rgbwStatus.output === true) {
+                const wantedWhite = Math.round(rgbwStatus.brightness / 100 * 255 * 0.5);
                 // print("wantedWhite: " + wantedWhite);
                 // print("white: " + rgbwStatus.white);
                 if (wantedWhite !== rgbwStatus.white) {
